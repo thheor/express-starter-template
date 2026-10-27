@@ -1,0 +1,14 @@
+import * as z from "zod";
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]),
+  PORT: z.coerce.number().min(1000).default(3000),
+  BASE_URL: z.string().min(1),
+  API_KEY: z.string().min(1),
+});
+
+type Env = z.infer<typeof envSchema>;
+
+const ENV: Env = envSchema.parse(process.env);
+
+export default ENV;

@@ -1,7 +1,8 @@
 import { Logger } from "tslog";
+import env from "../config/config.ts";
 
 const logger = new Logger({
-  type: "pretty",
+  type: env.NODE_ENV === "development" ? "pretty" : "json",
   clock: () => {
     const now = new Date();
 

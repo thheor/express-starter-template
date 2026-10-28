@@ -4,7 +4,7 @@
 
 - [x] Fix `.env`: remove single quotes around `DATABASE_URL` (dotenv doesn't strip `'`, runtime DB calls fail)
 - [x] Fix package.json scripts: `build`/`start` are dead → `"start": "tsx src/server.ts"`, `"typecheck": "tsc"`
-- [ ] Add db script: `"db:generate": "drizzle-kit generate --name"` (run as `pnpm db:generate init`)
+- [x] Add db script: `"db:generate": "drizzle-kit generate --name"` (run as `pnpm db:generate init`)
 - [ ] Wire validator in: move `utils/validator.ts` → `middlewares/validate.ts`, add `req[source] = result.data` fix, use it in users routes
 
 ## 🛡️ P1 — Error handling

@@ -7,6 +7,7 @@ const envSchema = z.object({
   BASE_URL: z.string().min(1),
   API_KEY: z.string().min(1),
   DATABASE_URL: z.string().min(1),
+  CORS_ORIGIN: z.string().min(1),
 });
 
 type Env = z.infer<typeof envSchema>;

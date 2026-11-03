@@ -31,10 +31,12 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.14",
     "@neondatabase/serverless": "^1.2.0",
     "@scalar/express-api-reference": "^0.10.31",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "better-auth": "^1.7.14",
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
     "drizzle-orm": "^0.45.4",

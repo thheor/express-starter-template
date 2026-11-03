@@ -3,6 +3,8 @@ import cors from "cors";
 import { apiReference } from "@scalar/express-api-reference";
 import specs from "./openapi.json" with { type: "json" };
 import helmet from "helmet";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./utils/auth.ts";
 import requestLogger from "./middlewares/requestLogger.ts";
 import notFound from "./middlewares/notFound.ts";
 import errorHandler from "./middlewares/errorHandler.ts";
@@ -20,6 +22,8 @@ app.use(
     credentials: true,
   }),
 );
+app.all(`api/v1/{*any}`, toNodeHandler(auth));
+
 app.use(express.json());
 
 app.use(

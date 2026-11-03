@@ -28,14 +28,20 @@
 
 ## ⏳ Auth roadmap (original items)
 
-- [ ] Tambah better auth — per-user sessions/JWT, after `requireApiKey` (add rate-limit on login first)
 - [x] Tambah drizzle
 - [x] Neon database
 - [x] Not found global middleware
-- [ ] Auth global middleware → covered by `requireApiKey` above
 - [x] Zod validate global middleware → code exists (`utils/validator.ts`), still needs wiring (see P0)
 - [x] Error handler global middleware → exists, needs status fix (see P1)
+
+## Auth
+
+- [ ] Tambah better auth — per-user sessions/JWT, after `requireApiKey` (add rate-limit on login first)
+- [ ] Auth global middleware → covered by `requireApiKey` above
+- [ ] Register/login via OAuth google
 
 ## 🚫 Deliberately later
 
 Tests · rate limiting (when auth lands) · OpenAPI-from-zod · tsup build (when Dockerizing) · dev proxy (when frontend starts)
+
+## Deploy

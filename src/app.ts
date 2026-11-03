@@ -1,0 +1,48 @@
+import express, { type Application } from "express";
+import cors from "cors";
+import { apiReference } from "@scalar/express-api-reference";
+import specs from "./openapi.json" with { type: "json" };
+import helmet from "helmet";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./utils/auth.ts";
+import requestLogger from "./middlewares/requestLogger.ts";
+import notFound from "./middlewares/notFound.ts";
+import errorHandler from "./middlewares/errorHandler.ts";
+import routes from "./routes/index.ts";
+import consts from "./config/consts.ts";
+import ENV from "./config/config.ts";
+
+const app: Application = express();
+
+app.use(helmet());
+app.use(requestLogger);
+app.use(
+  cors({
+    origin: ENV.NODE_ENV === "production" ? ENV.CORS_ORIGIN : true,
+    credentials: true,
+  }),
+);
+app.all(`api/v1/{*any}`, toNodeHandler(auth));
+
+app.use(express.json());
+
+app.use(
+  consts.API_DOCS_URL,
+  apiReference({
+    spec: {
+      content: specs,
+    },
+  }),
+);
+
+app.use(routes);
+
+app.get("/", (req, res) => {
+  res.send("Hello express with tslog");
+});
+
+app.use(notFound);
+
+app.use(errorHandler);
+
+export default app;

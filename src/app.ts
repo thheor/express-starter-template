@@ -22,7 +22,7 @@ app.use(
     credentials: true,
   }),
 );
-app.all(`api/v1/{*any}`, toNodeHandler(auth));
+app.all(`/api/v1/auth/{*any}`, toNodeHandler(auth));
 
 app.use(express.json());
 
@@ -35,7 +35,7 @@ app.use(
   }),
 );
 
-app.use(routes);
+app.use(`${ENV.BASE_URL}`, routes);
 
 app.get("/", (req, res) => {
   res.send("Hello express with tslog");

@@ -9,12 +9,26 @@ import requestLogger from "./middlewares/requestLogger.ts";
 import notFound from "./middlewares/notFound.ts";
 import errorHandler from "./middlewares/errorHandler.ts";
 import routes from "./routes/index.ts";
-import consts from "./config/consts.ts";
 import ENV from "./config/config.ts";
+import CONSTS from "./config/consts.ts";
 
 const app: Application = express();
 
-app.use(helmet());
+if (ENV.NODE_ENV === "development") {
+  app.get(
+    "/api/v1/docs",
+    apiReference({
+      spec: {
+        content: specs,
+      },
+    }),
+  );
+}
+
+if (ENV.NODE_ENV === "production") {
+  app.use(helmet());
+}
+
 app.use(requestLogger);
 app.use(
   cors({
@@ -26,19 +40,10 @@ app.all(`/api/v1/auth/{*any}`, toNodeHandler(auth));
 
 app.use(express.json());
 
-app.use(
-  consts.API_DOCS_URL,
-  apiReference({
-    spec: {
-      content: specs,
-    },
-  }),
-);
-
-app.use(`${ENV.BASE_URL}`, routes);
+app.use(`${CONSTS.API_V1}`, routes);
 
 app.get("/", (req, res) => {
-  res.send("Hello express with tslog");
+  res.send("Hello Express Starter Template");
 });
 
 app.use(notFound);

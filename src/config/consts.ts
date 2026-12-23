@@ -1,7 +1,5 @@
-const API_BASE_URL = "/api/v1";
-const API_DOCS_URL = "/api/docs";
+const API_V1 = "/api/v1";
 
 export default {
-  API_BASE_URL,
-  API_DOCS_URL,
+  API_V1,
 };
